@@ -22,7 +22,14 @@ def main():
     args = parser.parse_args()
 
     _, _, (x_test, y_test) = load_data(defaults)
-    model = keras.models.load_model(args.model_path)
+
+    try:
+        model = keras.models.load_model(args.model_path)
+    except (OSError, ValueError) as error:
+        raise SystemExit(
+            f"Could not load model at '{args.model_path}': {error}\n"
+            "Train one first with: python -m scripts.train"
+        )
 
     test_loss, test_accuracy = evaluate_model(model, x_test, y_test)
     print(f"Test loss: {test_loss:.4f}")

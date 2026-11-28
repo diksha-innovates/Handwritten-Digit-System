@@ -2,6 +2,7 @@
 __pycache__/
 *.pyc
 .pytest_cache/
+*.egg-info/
 
 saved_models/*.keras
 saved_models/*.h5
